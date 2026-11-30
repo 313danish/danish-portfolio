@@ -133,7 +133,7 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#home" className="flex items-center gap-3 font-mono text-sm tracking-wider font-bold text-white hover:text-sky-400 transition group">
               <img
-                src="/faviconNew.svg"
+                src="/danish-logo.png"
                 alt="Logo"
                 className="w-8 h-8 rounded-lg object-contain group-hover:scale-105 transition duration-200"
               />
