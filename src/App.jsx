@@ -14,11 +14,31 @@ import GridCursorEffect from "./GridCursorEffect";
 import CustomCursor from "./CustomCursor";
 
 export default function App() {
+  // Splash Screen States
+  const [showSplash, setShowSplash] = useState(true);
+  const [fadeSplash, setFadeSplash] = useState(false);
+
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   // Mouse spotlight coordinates for the background glow
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+
+  // Splash Screen Timer (1.5s display + 0.5s smooth fade out)
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => {
+      setFadeSplash(true);
+    }, 1500);
+
+    const removeTimer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -95,6 +115,35 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#07090e] text-slate-100 antialiased selection:bg-sky-500 selection:text-black font-sans">
+
+      {/* 0. Logo Splash Screen Overlay */}
+      {showSplash && (
+        <div
+          className={`fixed inset-0 z-[100] bg-[#07090e] flex flex-col items-center justify-center transition-opacity duration-500 ease-out ${
+            fadeSplash ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <div className="relative flex flex-col items-center">
+            {/* Subtle Ambient Glow Behind Logo */}
+            <div className="absolute -inset-6 rounded-full bg-sky-500/15 blur-2xl animate-pulse" />
+
+            <img
+              src="/danish-logo.png"
+              alt="Mohammed Danish Logo"
+              className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-contain mb-5 animate-bounce"
+            />
+
+            <span className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-sky-400 font-semibold mb-4">
+              Mohammed Danish
+            </span>
+
+            {/* Sleek Loading Bar */}
+            <div className="w-36 h-1 bg-slate-800/90 rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-full animate-pulse w-full" />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 1. Custom Hardware-Accelerated Smooth Cursor */}
       <CustomCursor />
@@ -409,7 +458,7 @@ export default function App() {
             <div>&copy; {new Date().getFullYear()} Mohammed Danish &bull; Bengaluru, India</div>
             <div className="flex items-center gap-6 text-slate-400">
               <a
-                href="https://github.com"
+                href="https://github.com/313danish"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-sky-400 transition inline-flex items-center gap-1.5"
